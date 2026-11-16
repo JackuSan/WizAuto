@@ -3,7 +3,7 @@
 import os
 
 GAME_PACKAGE = "jp.co.drecom.wizardry.daphne"
-VERSION = "4.5.5"
+VERSION = "4.5.6"
 ADB_HOST = "127.0.0.1"
 DEFAULT_IMAGE_DIR = "./images/"
 
@@ -147,20 +147,24 @@ script_remainder = {
                              "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
                              "異常狀態": "無", 
                              "提示": ["1. 在B3F標一個你想來回的點!!"]},
-            "懸賞令周回(蠍子女)": {"起點": "任一章城鎮", 
+            "懸賞令周回(蠍子女)": {"起點": "第一章城鎮", 
                            "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
                            "異常狀態": "封技、封魔、詛咒",
                            "重點遺物": ["4☆蠍子女"],
                             "提示": ["1. 要在蠍子女位置加標記", "2. 巨人戰鬥會啟用技能戰鬥順序"]},
-            "懸賞令周回(牛頭人)": {"起點": "任一章城鎮", 
+            "懸賞令周回(牛頭人)": {"起點": "第一章城鎮", 
                            "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
                            "異常狀態": "封技、封魔、詛咒",
                            "重點遺物": ["3☆牛頭人"],
                             "提示": ["1. 要點兩個標記","2. 怪很痛", "3. 牛頭人戰鬥會啟用技能戰鬥順序"]},
-            "懸賞令周回(沉穩的騙子布洛克)": {"起點": "任一章城鎮", 
+            "懸賞令周回(沉穩的騙子布洛克)": {"起點": "第一章城鎮", 
                            "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
                            "異常狀態": "無",
                            "提示": ["1. 性格會傾向惡, 請小心使用"]},
+            "懸賞令周回(沉穩的騙子布洛克)": {"起點": "第四章城鎮", 
+                            "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
+                            "異常狀態": "無",
+                            "提示": ["1. 需要在懸賞怪地點加標記"]},
             "沙華魚人洞窟B2F雜物周回": {"起點": "第一章郊外", 
                            "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
                            "異常狀態": "詛咒、劇毒、封技",
@@ -308,15 +312,17 @@ image_files = {
     "P_guild_request_completed": "P_guild_request_completed.png",
     "P_guild_dialog_welcomeback": "P_guild_dialog_welcomeback.png",
     "P_guild_leave": "P_guild_leave.png",
-    "P_bounty_reset_button": "P_bounty_reset_button.png",
-    "P_bounty_reset_icon": "P_bounty_reset_icon.png",
-    "P_bounty_reset_selectall": "P_bounty_reset_selectall.png",
     "P_guild_bounty": "P_guild_bounty.png",
     "P_guild_bounty_back": "P_guild_bounty_back.png",
     "P_guild_bounty_close": "P_guild_bounty_close.png",
     "P_guild_bounty_reward": "P_guild_bounty_reward.png",
     "P_guild_bounty_reward_close": "P_guild_bounty_reward_close.png",
     #懸賞令類
+    "P_bounty_reset_button": "P_bounty_reset_button.png",
+    "P_bounty_reset_icon": "P_bounty_reset_icon.png",
+    "P_bounty_reset_selectall": "P_bounty_reset_selectall.png",
+    "P_bounty_reset_wheel": "P_bounty_reset_wheel.png",
+    "P_bounty_ch4": "P_bounty_ch4.png",
     "P_bounty_dialog1": "P_bounty_dialog1.png",
     "P_bounty_ScorpionGirl_checkpoint1": "P_bounty_ScorpionGirl_checkpoint1.png",
     "P_bounty_ScorpionGirl_minimap1": "P_bounty_ScorpionGirl_minimap1.png",
@@ -327,6 +333,8 @@ image_files = {
     "P_bounty_faker_dialog2": "P_bounty_faker_dialog2.png",
     "P_bounty_faker_dialog3": "P_bounty_faker_dialog3.png",
     "P_bounty_faker_dialog4": "P_bounty_faker_dialog4.png",
+    "P_bounty_ch4B9F_dialog1": "P_bounty_ch4B9F_dialog1.png",
+    "P_bounty_ch4B9F_dialog2": "P_bounty_ch4B9F_dialog2.png",
     "P_bounty_cow_minimap": "P_bounty_cow_minimap.png",
     #詛咒之輪類
     "P_wheel_special_request": "P_wheel_special_request.png",
@@ -373,6 +381,7 @@ image_files = {
     "P_ch4_B5F": "P_ch4_B5F.png",
     "P_ch4_B7F": "P_ch4_B7F.png",
     "P_ch4_B7F_inside": "P_ch4_B7F_inside.png",
+    "P_ch4_B9F": "P_ch4_B9F.png",
     "P_ch4_B10F": "P_ch4_B10F.png",
     #溫泉類
     "P_ch1_B7F_checkpoint1": "P_ch1_B7F_checkpoint1.png",

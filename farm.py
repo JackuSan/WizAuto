@@ -1596,10 +1596,8 @@ def Farm_bounty_faker():
         else:
             swipe(530, 1408, 400, 1408, 500)
             click_image("P_guild_bounty", similarity=0.8)
-        time.sleep(2)
-        check = wait_image(["P_guild_bounty_close", "P_guild_bounty_back"])
-        if check == "P_guild_bounty_close":
-            click_image("P_guild_bounty_close")
+        time.sleep(1)
+        bounty_reset()
         click_image("P_guild_bounty_back")
         click_image("P_guild_leave")
         time.sleep(1)
@@ -1651,6 +1649,74 @@ def Farm_bounty_faker():
     except StopIteration:
         logger.info("主循環被中斷，腳本終止")
         raise
+def Farm_bounty_ch4B9F():
+    """懸賞令周回(威脅榮譽之徒)"""
+    # (state) global state.run_count, state.paused, state.trap_char_all_scared, state.inn_mode, state.revived_bol
+    try:
+        if state.stop_event.is_set():
+            logger.info("收到停止指令，終止腳本")
+            raise StopIteration
+        if state.paused:
+            logger.info("腳本已暫停，等待繼續")
+            while state.paused and not state.stop_event.is_set():
+                time.sleep(0.1)
+        if not find_image("P_house"):
+            exitLog("起點不正確, 請移第四章城鎮能看到荒屋")
+        if state.inn_mode == 2:
+            exitLog("此腳本不能使用「地城露營」休息模式")
+        click_image("P_guild")
+        click_image("P_guild_request")
+        wait_image("P_guild_request_special")
+        time.sleep(0.5)
+        if find_image("P_guild_bounty", similarity=0.8):
+            click_image("P_guild_bounty", similarity=0.8)
+        else:
+            swipe(530, 1408, 400, 1408, 500)
+            click_image("P_guild_bounty", similarity=0.8)
+        time.sleep(1)
+        bounty_reset(ch=4)
+        click_image("P_guild_bounty_back")
+        click_image("P_guild_leave")
+        time.sleep(1)
+        inn_check()
+        click_image("P_outside")
+        click_image("P_ch4_outside")
+        click_image("P_ch4_B9F")
+        goToDungeon_check()
+        wait_image("P_exit")
+        goToMark("P_bounty_ch4B9F_dialog1")
+        click_image("P_bounty_ch4B9F_dialog1")
+        click_image("P_bounty_ch4B9F_dialog2")
+        wait_image("P_battle_bar")
+        battle_skill()
+        exitMap(["P_back", "P_buff"])
+        harken_check("P_village")
+        wait_image("P_village")
+        if state.inn_mode == 1:
+            general_inn_mode(mode=1)
+        click_image("P_village")
+        inn_check()
+        click_image("P_guild")
+        click_image("P_guild_request")
+        if find_image("P_guild_bounty"):
+            click_image("P_guild_bounty")
+        else:
+            swipe(530, 1408, 400, 1408, 500)
+            click_image("P_guild_bounty")
+        click_image("P_guild_bounty_reward")
+        click_image("P_guild_bounty_reward_close")
+        click_image("P_guild_bounty_back")
+        click_image("P_guild_leave")
+        inn_check()
+        if state.inn_mode == 3 or state.inn_mode ==4:
+            general_inn_mode(mode=2)
+        wait_image("P_house")
+        state.run_count += 1
+        logger.info(f"懸賞令周回(威脅榮譽之徒)完成，當前次數: {state.run_count}")
+    except StopIteration:
+        logger.info("主循環被中斷，腳本終止")
+        raise
+
 def Farm_FlowerGarden1():
     """百花之庭周回雜物"""
     # (state) global state.run_count, state.paused, state.trap_char_all_scared, state.inn_mode

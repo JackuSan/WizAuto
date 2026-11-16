@@ -2625,9 +2625,13 @@ def harken_check(target): #哈肯卡死檢測
         force_stop_game()
         return False
     return True
-def bounty_reset():
+def bounty_reset(ch=1):
     #重置所有懸賞
     click_image("P_bounty_reset_icon")
+    wait_image("P_bounty_reset_wheel")
+    if ch == 4:
+            click_image("P_bounty_ch4")
+            time.sleep(0.5)
     click_image("P_bounty_reset_selectall")
     time.sleep(1)
     click_image("P_bounty_reset_button")

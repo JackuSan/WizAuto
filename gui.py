@@ -128,6 +128,7 @@ class AutomationGUI:
                                                     "懸賞令周回(蠍子女)",
                                                     "懸賞令周回(牛頭人)",
                                                     "懸賞令周回(沉穩的騙子布洛克)",
+                                                    "懸賞令周回(威脅榮譽之徒)",
                                                     "爐壺靈廟周回",
                                                     #"沙華魚人洞窟B2F雜物周回",
                                                     #"沙華魚人洞窟B3F雜物周回(修女線)",
@@ -704,6 +705,8 @@ class AutomationGUI:
                     farm.Farm_bounty_CowMan()
                 elif self.script_choice.get() == "懸賞令周回(沉穩的騙子布洛克)":
                     farm.Farm_bounty_faker()
+                elif self.script_choice.get() == "懸賞令周回(威脅榮譽之徒)":
+                    farm.Farm_bounty_ch4B9F()
                 elif self.script_choice.get() == "爐壺靈廟周回":
                     farm.Farm_2Wbone()
                 elif self.script_choice.get() == "金礦石任務(第三章)":
