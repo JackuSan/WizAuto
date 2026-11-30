@@ -2355,13 +2355,16 @@ def common_reaction(match, stage): #基本動作處理
             click_image("P_ch4_on9npc2A")
         else:
             click_image("P_ch4_on9npc2B")
-    elif match == "P_ch4_on9npc4":
-        click_image("P_ch4_on9npc4")
-        click_image("P_ch4_on9npc4B")
     elif match == "P_ch4_on9npc3":
         click_image("P_ch4_on9npc3")
         click_image("P_ch4_on9npc3A")
         click_image("P_ch4_on9npc3B")
+    elif match == "P_ch4_on9npc4":
+            click_image("P_ch4_on9npc4")
+            click_image("P_ch4_on9npc4B")
+    elif match == "P_ch4_on9npc5":
+            click_image("P_ch4_on9npc5")
+            click_image("P_ch4_on9npc5A")
     elif match == "P_GhostIsland_on9npc1":
         click_image("P_GhostIsland_on9npc1")
     elif match == "P_Cave_BigRock1":
@@ -2593,7 +2596,7 @@ def ch2_pre():
 def ch4_pre():
     # (state) global state.run_count, state.on9npc_list, state.handle_loop_list
     if state.run_count == 0:
-        for i in range(4):
+        for i in range(5):
             name = "P_ch4_on9npc" + str(i+1)
             state.handle_loop_list.append(name)
             state.on9npc_list.append(name)

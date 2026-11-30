@@ -1372,6 +1372,57 @@ def Farm_ch4B7F_2():
     except StopIteration:
         logger.info("主循環被中斷，腳本終止")
         raise
+def Farm_ch4B9F_SnowBoy():
+    """第四章B9F周回大雪怪"""
+    # (state) global state.run_count, state.paused, state.trap_char_all_scared, state.inn_mode, state.heal_period
+    try:
+        if state.stop_event.is_set():
+            logger.info("收到停止指令，終止第四章B7F周回雜物")
+            raise StopIteration
+        if state.paused:
+            logger.info("腳本已暫停，等待繼續")
+            while state.paused and not state.stop_event.is_set():
+                time.sleep(0.1)
+        if not find_image("P_inn"):
+            exitLog("起點不正確, 請移到任一章城鎮的位置") 
+        if state.inn_mode == 2:
+            exitLog("此腳本不能使用「地城露營」休息模式")
+        ch4_pre()
+        click_image("P_outside")
+        click_image("P_ch4_outside")    
+        time.sleep(0.5)
+        click_image("P_ch4_B7F")
+        goToDungeon_check()
+        wait_image("P_exit")
+        goToMark("P_ch4_B9F_minimap1")
+        goToMark("P_ch4_B9F_minimap2")
+        #heal()
+        #wait_image("P_exit", timeout=3)
+        press_key(["w"])
+        wait_image("P_battle_wait")
+        while state.revived_bol == False:
+            battle_skill(mode=2)
+            if state.revived_bol:
+                logger.info("再起了, 繼續再打")
+                wait_image("P_exit")
+                swipe(450, 800, 450, 500)
+                state.revived_bol = False
+                wait_image("P_battle_wait")
+            else:
+                logger.info("戰鬥結束, 回家")
+                break
+        if wait_image(["P_chest_open", "P_exit"]) == "P_chest_open":
+            open_chest()
+        exitMap(["P_buff", "P_back"])
+        core.harken_check("P_village")
+        click_image("P_village")
+        inn_check()
+        inn_rest()
+        wait_image("P_inn")
+        state.run_count += 1
+    except StopIteration:
+        logger.info("主循環被中斷，腳本終止")
+        raise
 def Farm_ScorpionGirl():
     """怨嗟洞窟刷蠍子女遺物周回"""
     # (state) global state.run_count, state.paused, state.trap_char_all_scared, state.inn_mode
@@ -1688,7 +1739,7 @@ def Farm_bounty_ch4B9F():
         click_image("P_bounty_ch4B9F_dialog1")
         click_image("P_bounty_ch4B9F_dialog2")
         wait_image("P_battle_bar")
-        battle_skill()
+        #battle_skill()
         exitMap(["P_back", "P_buff"])
         harken_check("P_village")
         wait_image("P_village")
@@ -1716,7 +1767,6 @@ def Farm_bounty_ch4B9F():
     except StopIteration:
         logger.info("主循環被中斷，腳本終止")
         raise
-
 def Farm_FlowerGarden1():
     """百花之庭周回雜物"""
     # (state) global state.run_count, state.paused, state.trap_char_all_scared, state.inn_mode
@@ -1874,7 +1924,8 @@ def Farm_GhostIsland():
             exitLog("find_image沒有找到任何結果")
         wait_image("P_exit")
         find_chest_auto()
-        goToMark("P_back")
+        goToMark()
+        exitMap("P_back")
         click_image("P_back")
         if (state.run_count+1)%state.heal_period == 0:
             if state.inn_mode == 3 or state.inn_mode == 4:
@@ -1893,6 +1944,8 @@ def Farm_GhostIsland():
                 time.sleep(1)
             elif state.inn_mode == 1:
                 general_inn_mode(mode=1)
+                click_image("P_worldMap")
+            else:
                 click_image("P_worldMap")
         else:
             click_image("P_worldMap")
@@ -2453,7 +2506,7 @@ def test():
             while state.paused and not state.stop_event.is_set():
                 time.sleep(0.1)
         #在此輸入
-        
+        click_image("P_automark")
         
         state.run_count += 1
     except StopIteration:

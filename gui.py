@@ -104,6 +104,7 @@ class AutomationGUI:
                                                     "第四章B6F周回雜物",
                                                     "第四章B7F周回雜物",
                                                     "第四章B7F無限周回雜物",
+                                                    "第四章B9F大雪怪",
                                                     "第四章B10F雪巨人",
                                                     #"擊退敵方勢力",
                                                     "擊退敵方勢力(固定開技版)",
@@ -657,6 +658,8 @@ class AutomationGUI:
                     farm.Farm_ch4B7F()  
                 elif self.script_choice.get() == "第四章B7F無限周回雜物":
                     farm.Farm_ch4B7F_2() 
+                elif self.script_choice.get() == "第四章B9F大雪怪":
+                    farm.Farm_ch4B9F_SnowBoy()
                 elif self.script_choice.get() == "第四章B10F雪巨人":
                     farm.Farm_ch4B10F_SnowGlant()
                 elif self.script_choice.get() == "擊退敵方勢力":

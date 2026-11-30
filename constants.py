@@ -3,7 +3,7 @@
 import os
 
 GAME_PACKAGE = "jp.co.drecom.wizardry.daphne"
-VERSION = "4.5.6"
+VERSION = "4.5.7"
 ADB_HOST = "127.0.0.1"
 DEFAULT_IMAGE_DIR = "./images/"
 
@@ -62,10 +62,15 @@ script_remainder = {
                               "異常狀態": "中毒",
                               "重點遺物": ["4☆蠍子女 / 4☆大哥布林 / 4☆兔子 / 4☆雪兔"],
                               "提示": ["1. 不設休息", "2. 請在B7F兩個位置加標記及打通通道", "3. 請不要在B6F增加任何標記"]},
+            "第四章B9F大雪怪": {"起點": "任一章城鎮", 
+                                "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
+                                "異常狀態": "無",
+                                "重點遺物": ["4☆大雪怪 / 4☆雪兔 / 4☆雪狼 / 4☆雪巨人 (小機率) "],
+                                "提示": ["1. 請在B7F及B9F的指定位置加標記", "2. 請打開「總是取消自動戰鬥」", "3. 大雪怪戰鬥會啟用技能戰鬥順序"]},
             "第四章B10F雪巨人": {"起點": "任一章城鎮", 
                                 "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
                                 "異常狀態": "凍僵, 詛咒",
-                                "重點遺物": ["4☆雪巨人 / 4☆雪兔 / 4☆雪狼 / 4☆大巨怪 (小機率) / 4☆大雪狼 (極小機率)"],
+                                "重點遺物": ["4☆雪巨人 / 4☆雪兔 / 4☆雪狼 / 4☆大雪怪 (小機率) / 4☆大雪狼 (極小機率)"],
                                 "提示": ["1. 請在B10F的指定位置加標記", "2. 請對指定樹使用逆轉右手", "3. 請打開「總是取消自動戰鬥」",
                                        "4. 建議帶治療師解凍僵", "5. 會出不同的垃圾裝備, 小心爆背包", "6. 巨人戰鬥會啟用技能戰鬥順序"]},
             "擊退敵方勢力(固定開技版)": {"起點": "第二章郊外", 
@@ -86,7 +91,7 @@ script_remainder = {
             "鬼啼島周回雜物": {"起點": "大地圖鬼啼島", 
                          "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
                          "異常狀態": "無", 
-                         "提示": ["1. 請在B2F哈肯加地圖標記"]},
+                         "提示": ["1. 請在B2F哈肯下方一格增加地圖標記"]},
             "治癒師洞B3F周回雜物": {"起點": "大地圖治癒師洞", 
                          "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
                          "異常狀態": "石化",
@@ -536,6 +541,8 @@ image_files = {
     "P_ch4_B6F_minimap3": "P_ch4_B6F_minimap3.png",
     "P_ch4_B7F_minimap1": "P_ch4_B7F_minimap1.png",
     "P_ch4_B7F_minimap2": "P_ch4_B7F_minimap2.png",
+    "P_ch4_B9F_minimap1": "P_ch4_B9F_minimap1.png",
+    "P_ch4_B9F_minimap2": "P_ch4_B9F_minimap2.png",
     "P_ch4_B10F_checkpoint1": "P_ch4_B10F_checkpoint1.png",
     "P_ch4_B10F_checkpoint2": "P_ch4_B10F_checkpoint3.png",
     "P_ch4_B10F_checkpoint3": "P_ch4_B10F_checkpoint3.png",
@@ -560,6 +567,8 @@ image_files = {
     "P_ch4_on9npc4": "P_ch4_on9npc4.png",
     "P_ch4_on9npc4A": "P_ch4_on9npc4A.png",
     "P_ch4_on9npc4B": "P_ch4_on9npc4B.png",
+    "P_ch4_on9npc5": "P_ch4_on9npc5.png",
+    "P_ch4_on9npc5A": "P_ch4_on9npc5A.png",
     "P_dungeon_suspicious_trader_lookgoods": "P_dungeon_suspicious_trader_lookgoods.png",
     #裝備類
     "P_ch4_SnowHat": "P_ch4_SnowHat.png",
