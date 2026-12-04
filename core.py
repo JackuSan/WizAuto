@@ -2427,7 +2427,7 @@ def goMap(checkpoint, until, swipe_action=None, timeout=6000, relocation=True, g
         health_check()
     for i in range(10):
         screenshot = take_screenshot()
-        result = find_image(state.minimap_list, screenshot, minimap_similarity=0.73)
+        result = find_image(state.minimap_list, screenshot, similarity=minimap_similarity)
         if result:
             match = result[0]
             if match == "P_minimap_close":
