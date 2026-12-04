@@ -1577,7 +1577,7 @@ def battle_skill(enemy_list=None, mode=1): #技能戰鬥
         3: (270, 1060),   # 左下
         4: (600, 1060),   # 右下（沿用原本座標）
     }
-    image_list = ["P_battle_bar", "P_chest_open", "P_exit", "P_fastbattle_inactive", "P_battle_enemylookingatu", "P_battle_detail"]
+    image_list = ["P_battle_bar", "P_chest_open", "P_exit", "P_fastbattle_inactive", "P_battle_enemylookingatu", "P_battle_detail", "P_battle_death_npc1"]
     if state.target_until:
         if isinstance(state.target_until, list):
                 for item in range(len(state.target_until)):
@@ -2413,7 +2413,7 @@ def handle_loop(target, timeout=10000):   #動作處理loop
     state.images_list = None
     state.bs_restarted = False #重置bs_restarted, 準備流入下一次流程
     return False
-def goMap(checkpoint, until, swipe_action=None, timeout=6000, relocation=True, goMap_similarity=0.7, heal_check=True, exit_check=False):  #前往指定位置
+def goMap(checkpoint, until, swipe_action=None, timeout=6000, relocation=True, goMap_similarity=0.7, minimap_similarity=0.73, heal_check=True, exit_check=False):  #前往指定位置
     """前往指定地圖檢查點, return matched until"""
     # (state) global state.stage, constants.R_char_dungeon, state.target_checkpoint, state.restart_relocation, state.minimap_list, state.handle_loop_list, state.target_until
     state.restart_relocation = relocation
@@ -2427,7 +2427,7 @@ def goMap(checkpoint, until, swipe_action=None, timeout=6000, relocation=True, g
         health_check()
     for i in range(10):
         screenshot = take_screenshot()
-        result = find_image(state.minimap_list, screenshot, similarity=0.73)
+        result = find_image(state.minimap_list, screenshot, minimap_similarity=0.73)
         if result:
             match = result[0]
             if match == "P_minimap_close":
