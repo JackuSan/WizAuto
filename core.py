@@ -2191,7 +2191,7 @@ def inn_check():    #城鎮檢查
     for i in range(50):
         if comment_check():
             continue
-        logger.info("在點擊 P_inn 前出現對話框")
+        #logger.info("在點擊 P_inn 前出現對話框")
         tap(450, 50, "畫面上方", log=False)
         time.sleep(1)
         if find_image("P_inn", similarity=0.7, log=False):

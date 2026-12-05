@@ -158,7 +158,6 @@ def Farm_BrokeUpCave1():
         goMap("P_BrokeUpCave_checkpoint1", "P_Minimap_BrokeUpCave_B3F")
         find_chest_auto()
         exitMap("P_back")
-        click_image("P_back")
         harken_check("P_BrokeUpCave")
         wait_image("P_BrokeUpCave")
         general_inn_mode(mode=1)
@@ -772,13 +771,26 @@ def Farm_CowCave2():
         goMap("P_cowcave_checkpoint2", "P_cowcave_dialog4", swipe_action=(75, 400, 825, 1200, 500))
         click_image("P_cowcave_dialog4")
         goMap("P_cowcave_checkpoint2", "P_cowcave_minimap2")
-        tap(constants.L_magnifier[0], constants.L_magnifier[1], "放大鏡")
-        time.sleep(1)
-        swipe(600, 400, 300, 800, 500)
-        time.sleep(0.5)
-        click_image("P_cowcave_mushroom1")
-        click_image("P_cowcave_mushroom_get")
-        wait_image("P_exit")
+        for i in range(10):
+            try:
+                tap(constants.L_magnifier[0], constants.L_magnifier[1], "放大鏡")
+                time.sleep(2)
+                swipe(600, 400, 100, 1000, 500)
+                time.sleep(0.5)
+                click_image("P_cowcave_mushroom1", timeout=3)
+                click_image("P_cowcave_mushroom_get", timeout=3)
+                wait_image("P_exit")
+                break
+            except:
+                temp_list = state.handle_loop_list[:]
+                result = find_image(temp_list)
+                if result:
+                    match = result[0]
+                    if match == "P_exit":
+                        continue
+                    elif match in state.handle_loop_list:
+                        logger.info(f"處理匹配: {match}")
+                        common_reaction(match, None)  # state.stage=None，因為此處不依賴後續點擊
         reteam()
         destination = goMap("P_cowcave_checkpoint3", ["P_cowcave_dialog5", "P_cowcave_trade"])
         if destination == "P_cowcave_dialog5":
@@ -805,17 +817,43 @@ def Farm_CowCave2():
         wait_image("P_exit")
         reteam()
         goMap("P_cowcave_checkpoint4", "P_cowcave_minimap4")
-        click_image("P_cowcave_mushroom2")
-        click_image("P_cowcave_mushroom_get")
+        for i in range(10):
+            try:
+                click_image("P_cowcave_mushroom2", timeout=3)
+                click_image("P_cowcave_mushroom_get", timeout=3)
+                break
+            except:
+                temp_list = state.handle_loop_list[:]
+                result = find_image(temp_list)
+                if result:
+                    match = result[0]
+                    if match == "P_exit":
+                        continue
+                    elif match in state.handle_loop_list:
+                        logger.info(f"處理匹配: {match}")
+                        common_reaction(match, None)  # state.stage=None，因為此處不依賴後續點擊
         wait_image("P_exit")
         reteam()
-        goMap("P_cowcave_checkpoint5", "P_cowcave_minimap5", swipe_action=(450, 1060, 450, 530, 500), goMap_similarity=0.8)
-        tap(constants.L_magnifier[0], constants.L_magnifier[1], "快速對話")
-        time.sleep(1)
-        swipe(300, 400, 600, 800, 500)
-        click_image("P_cowcave_mushroom1")
-        click_image("P_cowcave_mushroom_get")
-        click_image("P_cowcave_mushroom_allget")
+        goMap("P_cowcave_checkpoint5", "P_cowcave_minimap5", swipe_action=(450, 1060, 450, 530, 500), goMap_similarity=0.8, minimap_similarity=0.8)
+        for i in range(10):
+            try:
+                tap(constants.L_magnifier[0], constants.L_magnifier[1], "快速對話")
+                time.sleep(2)
+                swipe(300, 400, 600, 800, 500)
+                click_image("P_cowcave_mushroom1")
+                click_image("P_cowcave_mushroom_get")
+                click_image("P_cowcave_mushroom_allget")
+                break
+            except:
+                temp_list = state.handle_loop_list[:]
+                result = find_image(temp_list)
+                if result:
+                    match = result[0]
+                    if match == "P_exit":
+                        continue
+                    elif match in state.handle_loop_list:
+                        logger.info(f"處理匹配: {match}")
+                        common_reaction(match, None)  # state.stage=None，因為此處不依賴後續點擊
         wait_image("P_exit")
         reteam()
         exitMap("P_cowcave_dialog6")
@@ -825,6 +863,7 @@ def Farm_CowCave2():
         click_image("P_cowcave_dialog9")
         wait_image("P_exit")
         exitMap("P_map_cowcave")
+
         tap(constants.L_map_scalesmall[0], constants.L_map_scalesmall[1], "縮小地圖")
         click_image("P_chapter1")
         inn_check()     
@@ -846,67 +885,6 @@ def Farm_CowCave2():
         wait_image("P_house")
         state.run_count += 1
         logger.info(f"刷精靈甲周回完成，當前次數: {state.run_count}")
-    except StopIteration:
-        logger.info("主循環被中斷，腳本終止")
-        raise
-
-    """刷經驗任務之第二章擊退敵方勢力"""
-    # (state) global state.run_count, state.paused, state.trap_char_all_scared, state.handle_loop_list, state.inn_mode
-    def battle_handle():
-        aoe_list = ["P_aoe_holy_special", "P_aoe_earth_special", "P_aoe_light", "P_aoe_dark", "P_aoe_fire", "P_aoe_earth", "P_aoe_nil"]
-        special_list = ["P_aoe_holy_special", "P_aoe_earth_special"]
-        for i in range(20):
-            result = find_image(aoe_list)
-            if result:
-                match = result[0]
-                if match in special_list:
-                    aoe_list.remove(match)
-                click_image(match)
-                click_image("P_aoe_confirm")
-            else:
-                click_image("P_battle_wait")
-            match = wait_image(["P_battle_bar", "P_expCH2_dialog2"])
-            if match == "P_expCH2_dialog2":
-                click_image("P_expCH2_dialog2")
-                break
-    
-    try:
-        if state.stop_event.is_set():
-            logger.info("收到停止指令，終止測試腳本")
-            raise StopIteration
-        if state.paused:
-            logger.info("腳本已暫停，等待繼續")
-            while state.paused and not state.stop_event.is_set():
-                time.sleep(0.1)
-        if not find_image("P_ch2_outside"):
-            exitLog("起點不正確, 請移到第二章郊外看到「貿易水路」的位置")
-        ch2_pre()
-        click_image("P_ch2_outside")
-        click_image("P_ch2_B7F")
-        goToDungeon_check()
-        wait_image("P_exit")
-        goMap("P_expCH2_checkpoint1", ["P_expCH2_dialog1", "P_expCH2_dialog3"], swipe_action=(75, 1000, 825, 400, 500), relocation=False)
-        click_image(["P_expCH2_dialog1", "P_expCH2_dialog3"])
-        wait_image("P_battle_bar")
-        battle_handle()
-        click_image("P_expCH2_optionB")
-        for i in range(2):
-            wait_image("P_exit")
-            time.sleep(1)
-            goMap("P_expCH2_checkpoint1", ["P_expCH2_dialog1", "P_expCH2_dialog3"], relocation=False)
-            click_image(["P_expCH2_dialog1", "P_expCH2_dialog3"])
-            wait_image("P_battle_bar")
-            battle_handle()
-            click_image("P_expCH2_optionB")
-        exitMap("P_back")
-        harken_check("P_town")
-        click_image("P_town")
-        inn_check()
-        inn_rest()
-        click_image("P_outside")
-        wait_image("P_ch2_outside")
-        state.run_count += 1
-        logger.info(f"擊退敵方勢力周回完成，當前次數: {state.run_count}")
     except StopIteration:
         logger.info("主循環被中斷，腳本終止")
         raise
@@ -1396,8 +1374,6 @@ def Farm_ch4B9F_SnowBoy():
         wait_image("P_exit")
         goToMark("P_ch4_B9F_minimap1")
         goToMark("P_ch4_B9F_minimap2")
-        #heal()
-        #wait_image("P_exit", timeout=3)
         press_key(["w"])
         wait_image("P_battle_wait")
         while state.revived_bol == False:
@@ -1413,8 +1389,11 @@ def Farm_ch4B9F_SnowBoy():
                 break
         if wait_image(["P_chest_open", "P_exit"]) == "P_chest_open":
             open_chest()
-        exitMap(["P_buff", "P_back"])
-        core.harken_check("P_village")
+        back = False
+        while back == False:
+            exitMap(["P_buff", "P_back"])
+            if core.harken_check("P_village"):
+                back = True
         click_image("P_village")
         inn_check()
         inn_rest()
@@ -2506,7 +2485,7 @@ def test():
             while state.paused and not state.stop_event.is_set():
                 time.sleep(0.1)
         #在此輸入
-        click_image("P_automark")
+        swipe(600, 400, 100, 1000, 500)
         
         state.run_count += 1
     except StopIteration:
