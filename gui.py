@@ -141,6 +141,7 @@ class AutomationGUI:
                                                     "FF11_B5F周回雜物", 
                                                     "FF11_B5F周回標記",
                                                     "FF11_B2F周回挖礦",
+                                                    "精鍊石/強化石煉成",
                                                     "測試腳本"],
                                             state="readonly", width=COMBO_WIDTH)
         self.script_combobox.set("")
@@ -733,6 +734,8 @@ class AutomationGUI:
                 elif self.script_choice.get() == "旅館不停休息":
                     farm.inn_rest()
                     state.run_count+1 #因為原本腳本沒有
+                elif self.script_choice.get() == "精鍊石/強化石煉成":
+                    farm.Farm_refine()
                 elif self.script_choice.get() == "測試腳本":
                     farm.test()  
                 else:

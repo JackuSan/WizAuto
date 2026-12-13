@@ -466,6 +466,23 @@ def get_adb_path():
         return os.path.join(adb_dir, 'windows', 'adb.exe')
     else:  # macOS / Linux
         return os.path.join(adb_dir, 'mac', 'adb')
+def pause_with_message(message: str, auto_resume: bool = False):
+    """暫停腳本並彈出自定義提示"""
+    logger.info(f"觸發暫停：{message}")
+    state.paused = True
+
+    def _show():
+        messagebox.showinfo("提示", message)
+        if auto_resume:
+            state.paused = False
+
+    safe_gui_call(_show)
+
+    while state.paused and not state.stop_event.is_set():
+        time.sleep(0.1)
+
+    if state.stop_event.is_set():
+        raise StopIteration
 
 # ADB 工具函數
 def run_adb_command(command):   #執行adb指令
@@ -2375,33 +2392,40 @@ def common_reaction(match, stage): #基本動作處理
         click_image("P_gameicon2")
         game_restart()
     return False
-def handle_loop(target, timeout=10000):   #動作處理loop
+def handle_loop(target, timeout=10000, target_similarity=0.7):   #動作處理loop
     """處理地圖循環，檢查目標圖像並執行操作, target支援list"""
     # (state) global state.stage, state.bs_restarted, state.images_list
     logger.info(f"進入 handle_loop，目標: {target}，時限:{timeout}秒")
     state.bs_restarted = False
     state.images_list = state.handle_loop_list[:]
-    if isinstance(target, list):
-        for item in range(len(target)):
-            state.images_list.insert(item, target[item])
-    else:
-        state.images_list.insert(0, target)
+    #if isinstance(target, list):
+    #    for item in range(len(target)):
+    #        state.images_list.insert(item, target[item])
+    #else:
+    #    state.images_list.insert(0, target)
     start_time = time.time()
     loop_counter = 1
     while time.time() - start_time <= timeout:
         loop_time = time.time()
         logger.info(f"handle_loop 計數: {loop_counter}，模擬器重啟記錄{state.bs_restarted}")
-        match = wait_image(state.images_list, similarity=0.7)
+        image = find_image(target, similarity=target_similarity)
+        if image is not None:
+            found_image = image[0]
+            logger.info(f"找到目標 {found_image}")
+            if image_stability(found_image):
+                logger.info(f"確認找到 {found_image}，退出循環")
+                return found_image
+        match = wait_image(state.images_list, similarity=0.7, timeout=5)
         if match == None:
             loop_counter += 1
         logger.info(f"handle_loop 期間，目標: {target}，找到: {match}")
         if match is None:
             continue
-        elif match == target or match in target:
-            logger.info(f"找到目標 {target}")
-            if image_stability(target):
-                logger.info(f"確認找到 {target}，退出循環")
-                return match
+        #elif match == target or match in target:
+        #    logger.info(f"找到目標 {target}")
+        #    if image_stability(target):
+        #        logger.info(f"確認找到 {target}，退出循環")
+        #        return match
         elif common_reaction(match, state.stage):
             logger.info(f"common_reaction 處理 {match} 完成")
         logger.info(f"處理 handle_loop 操作，計數 +1，耗時: {time.time() - loop_time:.2f}秒")
@@ -2427,7 +2451,7 @@ def goMap(checkpoint, until, swipe_action=None, timeout=6000, relocation=True, g
         health_check()
     for i in range(10):
         screenshot = take_screenshot()
-        result = find_image(state.minimap_list, screenshot, similarity=minimap_similarity)
+        result = find_image(state.minimap_list, screenshot)
         if result:
             match = result[0]
             if match == "P_minimap_close":
@@ -2474,7 +2498,7 @@ def goMap(checkpoint, until, swipe_action=None, timeout=6000, relocation=True, g
             click_image("P_minimap_close")
             return False
     state.stage = "Cmove"
-    result = handle_loop(until, timeout)
+    result = handle_loop(until, timeout, target_similarity=minimap_similarity)
     logger.info("goMap 完成")
     state.target_until = None
     if result:
@@ -2715,3 +2739,46 @@ def switch_wheel(point, chapter, point_sim=0.7, final_click=True):    #切換詛
             return True
 def fish(): #釣魚
     return True
+def refine_loop(region=(322, 1463, 255, 82), click_center=(449, 1504), click_other=(450, 430), pixel_threshold=590, interval=2.0):
+    """
+    煉成：用高亮像素分數判斷區域有冇高亮（類似判斷當前回合角色）
+    - 分數 >= pixel_threshold → 點擊中心點
+    - 否則 → 點擊 (450, 430)
+    """
+    logger.info("開始煉成自動點擊（高亮像素判斷）")
+    rx, ry, rw, rh = region
+
+    while not state.stop_event.is_set():
+        if state.paused:
+            while state.paused and not state.stop_event.is_set():
+                time.sleep(0.1)
+            if state.stop_event.is_set():
+                return
+
+        img = take_screenshot()
+        if img is None:
+            time.sleep(0.5)
+            continue
+
+        roi = img[ry:ry+rh, rx:rx+rw]
+        if roi.size == 0:
+            time.sleep(0.5)
+            continue
+
+        # 轉 HSV，偵測金色／高亮像素（同判斷回合角色類似）
+        hsv = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
+        # 金色／黃色高亮範圍（可微調）
+        lower = np.array([15, 80, 150])
+        upper = np.array([45, 255, 255])
+        mask = cv2.inRange(hsv, lower, upper)
+        highlight_score = cv2.countNonZero(mask)
+
+        if highlight_score >= pixel_threshold:
+            logger.info(f"區域高亮（像素分數 {highlight_score}），點擊中心點")
+            tap(click_center[0], click_center[1], "決定中心")
+        else:
+            logger.info(f"區域冇高亮（像素分數 {highlight_score}），點擊其他位置")
+            tap(click_other[0], click_other[1], "其他位置")
+
+        time.sleep(interval)
+

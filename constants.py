@@ -3,7 +3,7 @@
 import os
 
 GAME_PACKAGE = "jp.co.drecom.wizardry.daphne"
-VERSION = "4.5.7"
+VERSION = "4.5.8"
 ADB_HOST = "127.0.0.1"
 DEFAULT_IMAGE_DIR = "./images/"
 
@@ -115,7 +115,7 @@ script_remainder = {
             "牛牛洞刷精靈甲": {"起點": "第一章城鎮", 
                         "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
                         "異常狀態": "封技、封魔、石化", 
-                        "提示": ["1. 帶岩石卷軸、神聖守護卷軸、尋寶烈酒各三來交換", "2. 請小心爆背包"]},
+                        "提示": ["1. 帶岩石卷軸、神聖守護卷軸、尋寶烈酒各三來交換", "2. 請小心爆背包", "3. 在指定的兩個位置加標記"]},
             "牛牛洞周回雜物/遺物": {"起點": "大地圖牛牛洞", 
                                     "旅館" : ["不休息", "標準房", "豪華房"],
                                     "異常狀態": "封技、封魔、石化", 
@@ -288,6 +288,7 @@ image_files = {
     "P_back_to_warehouse": "P_back_to_warehouse.png",
     "P_charInfo_itemlist": "P_charInfo_itemlist.png",
     #裝備類
+    "P_blacksmith_confirm_glow": "P_blacksmith_confirm_glow.png",
     "P_equip_erumon_cloth": "P_equip_erumon_cloth.png",
     #城鎮類
     "P_house": "P_house.png",
@@ -653,6 +654,8 @@ image_files = {
     "P_cowcave_trade_dialog1": "P_cowcave_trade_dialog1.png",
     "P_cowcave_trade_dialog2": "P_cowcave_trade_dialog2.png",
     "P_cowcave_trade_dialog3": "P_cowcave_trade_dialog3.png",
+    "P_cowcave_mushroom1_front": "P_cowcave_mushroom1_front.png",
+    "P_cowcave_mushroom1_not_front": "P_cowcave_mushroom1_not_front.png",
     #陽炎洞窟
     "P_ninjacave_chestarea1": "P_ninjacave_chestarea1.png",
     "P_ninjacave_chestarea2": "P_ninjacave_chestarea2.png",

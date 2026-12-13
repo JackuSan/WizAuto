@@ -64,6 +64,7 @@ start_game_app = core.start_game_app
 game_restart = core.game_restart
 harken_check = core.harken_check
 bounty_reset = core.bounty_reset
+pause_with_message = core.pause_with_message
 
 def Farm_7000g():
     """皇女7000g刷錢"""
@@ -768,29 +769,28 @@ def Farm_CowCave2():
             reteam_pre()
         else:
             reteam()
-        goMap("P_cowcave_checkpoint2", "P_cowcave_dialog4", swipe_action=(75, 400, 825, 1200, 500))
+        goToMark("P_cowcave_dialog4", target_sim=0.7)
         click_image("P_cowcave_dialog4")
-        goMap("P_cowcave_checkpoint2", "P_cowcave_minimap2")
-        for i in range(10):
-            try:
-                tap(constants.L_magnifier[0], constants.L_magnifier[1], "放大鏡")
-                time.sleep(2)
-                swipe(600, 400, 100, 1000, 500)
-                time.sleep(0.5)
-                click_image("P_cowcave_mushroom1", timeout=3)
-                click_image("P_cowcave_mushroom_get", timeout=3)
-                wait_image("P_exit")
+        goToMark("P_cowcave_minimap2")
+        time.sleep(1)
+        for i in range(3):
+            if find_image("P_cowcave_mushroom1_front", similarity = 0.9):
                 break
-            except:
-                temp_list = state.handle_loop_list[:]
-                result = find_image(temp_list)
-                if result:
-                    match = result[0]
-                    if match == "P_exit":
-                        continue
-                    elif match in state.handle_loop_list:
-                        logger.info(f"處理匹配: {match}")
-                        common_reaction(match, None)  # state.stage=None，因為此處不依賴後續點擊
+            elif find_image("P_cowcave_mushroom1_not_front", similarity = 0.9):
+                press_key("d")
+            elif find_image(state.handle_loop_list):
+                common_reaction(match, None)  # state.stage=None，因為此處不依賴後續點擊
+            else:
+                exitLog("出現BUG了")
+        tap(constants.L_magnifier[0], constants.L_magnifier[1], "放大鏡")
+        time.sleep(2)
+        swipe(600, 400, 100, 1000, 500)
+        time.sleep(2)
+        if find_image("P_cowcave_mushroom1"):
+            take_screenshot(name="cow_testing_last")
+            click_image("P_cowcave_mushroom1", timeout=3)
+        click_image("P_cowcave_mushroom_get", timeout=3)
+        wait_image("P_exit")
         reteam()
         destination = goMap("P_cowcave_checkpoint3", ["P_cowcave_dialog5", "P_cowcave_trade"])
         if destination == "P_cowcave_dialog5":
@@ -834,7 +834,7 @@ def Farm_CowCave2():
                         common_reaction(match, None)  # state.stage=None，因為此處不依賴後續點擊
         wait_image("P_exit")
         reteam()
-        goMap("P_cowcave_checkpoint5", "P_cowcave_minimap5", swipe_action=(450, 1060, 450, 530, 500), goMap_similarity=0.8, minimap_similarity=0.8)
+        goToMark("P_cowcave_minimap5", target_sim=0.8)
         for i in range(10):
             try:
                 tap(constants.L_magnifier[0], constants.L_magnifier[1], "快速對話")
@@ -842,7 +842,7 @@ def Farm_CowCave2():
                 swipe(300, 400, 600, 800, 500)
                 click_image("P_cowcave_mushroom1")
                 click_image("P_cowcave_mushroom_get")
-                click_image("P_cowcave_mushroom_allget")
+                click_image("P_cowcave_mushroom_allget", timeout=5)
                 break
             except:
                 temp_list = state.handle_loop_list[:]
@@ -883,6 +883,7 @@ def Farm_CowCave2():
         store_equip("P_equip_erumon_cloth")
         general_inn_mode(mode=2)
         wait_image("P_house")
+        store_equip("P_equip_erumon_cloth")
         state.run_count += 1
         logger.info(f"刷精靈甲周回完成，當前次數: {state.run_count}")
     except StopIteration:
@@ -2472,7 +2473,9 @@ def Farm_FF11_B4F():
     except StopIteration:
         logger.info("主循環被中斷，腳本終止")
         raise
-
+def Farm_refine():
+    core.refine_loop()
+    return True
 
 def test():
     # (state) global state.run_count, state.paused, state.trap_char_all_scared, state.inn_mode
@@ -2485,7 +2488,7 @@ def test():
             while state.paused and not state.stop_event.is_set():
                 time.sleep(0.1)
         #在此輸入
-        swipe(600, 400, 100, 1000, 500)
+        
         
         state.run_count += 1
     except StopIteration:

@@ -1,0 +1,19 @@
+{
+    "trap_choice": "隨機解除陷阱箱",
+    "entry_target": "",
+    "inn_choice": "標準房",
+    "state.script_choice": "第四章B4F周回雪山兇鳥帽",
+    "entry_healperiod": "1",
+    "revive_var": true,
+    "freeze_var": false,
+    "battle_choice": "自動戰鬥",
+    "entry_chest_char": "",
+    "skill_orders": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+    ]
+}
