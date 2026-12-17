@@ -3,7 +3,7 @@
 import os
 
 GAME_PACKAGE = "jp.co.drecom.wizardry.daphne"
-VERSION = "4.5.8"
+VERSION = "4.5.9"
 ADB_HOST = "127.0.0.1"
 DEFAULT_IMAGE_DIR = "./images/"
 
@@ -93,6 +93,10 @@ script_remainder = {
                          "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
                          "異常狀態": "無", 
                          "提示": ["1. 請在B2F哈肯下方一格增加地圖標記"]},
+            "不歸赤岩宮周回雜物": {"起點": "不歸赤岩宮看到B2F的位置", 
+                        "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
+                        "異常狀態": "無", 
+                        "提示": ["1. 請在B2F哈肯增加地圖標記"]},
             "治癒師洞B3F周回雜物": {"起點": "大地圖治癒師洞", 
                          "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
                          "異常狀態": "石化",
@@ -402,6 +406,7 @@ image_files = {
     "P_chapter1": "P_chapter1.png",
     "P_chapter2": "P_chapter2.png",
     "P_chapter3": "P_chapter3.png",
+    "P_chapter3_2": "P_chapter3_2.png",
     "P_chapter4": "P_chapter4.png",
     "P_map_ninjacave": "P_map_ninjacave.png",
     "P_map_cowcave": "P_map_cowcave.png",
@@ -768,6 +773,9 @@ image_files = {
     #治癒師洞
     "P_HealerCave": "P_HealerCave.png",
     "P_HealerCave_B3F": "P_HealerCave_B3F.png",
+    #不歸赤岩宮
+    "P_MonkCave": "P_MonkCave.png",
+    "P_MonkCave_B2F": "P_MonkCave_B2F.png",
     #沙華魚人洞窟
     "P_FireDragon": "P_FireDragon.png",
     "P_FireDragon_B2F": "P_FireDragon_B2F.png",

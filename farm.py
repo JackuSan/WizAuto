@@ -2476,6 +2476,50 @@ def Farm_FF11_B4F():
 def Farm_refine():
     core.refine_loop()
     return True
+def Farm_MonkCave():
+    """刷不歸赤岩宮B2F雜物"""
+    # (state) global state.run_count, state.paused, state.trap_char_all_scared, state.inn_mode
+    try:
+        if state.stop_event.is_set():
+            logger.info("收到停止指令，終止不歸赤岩宮B2F周回雜物")
+            raise StopIteration
+        if state.paused:
+            logger.info("腳本已暫停，等待繼續")
+            while state.paused and not state.stop_event.is_set():
+                time.sleep(0.1)
+        if not find_image("P_MonkCave_B2F"):
+            exitLog("起點不正確, 請移到看到不歸赤岩宮B2F的位置") 
+        if state.inn_mode == 2:
+            exitLog("此腳本不能使用「地城露營」休息模式")
+        click_image("P_MonkCave_B2F")    
+        goToDungeon_check()
+        wait_image("P_exit")
+        find_chest_auto()
+        #goToMark(["P_back", "P_buff"])
+        exitMap(["P_back", "P_buff"])
+        click_image("P_back")
+        #harken_check("P_MonkCave_B2F")
+        wait_image("P_MonkCave_B2F")
+        if (state.run_count+1)%state.heal_period == 0:
+            if state.inn_mode == 3 or state.inn_mode == 4:
+                click_image("P_worldMap")
+                wait_image(["P_chapter3", "P_chapter3_2"])
+                click_image(["P_chapter3", "P_chapter3_2"])
+                inn_check()
+                general_inn_mode(mode=2)
+                map_click()
+                time.sleep(1)
+                click_image("P_MonkCave")
+                time.sleep(1)
+            elif state.inn_mode == 1 or state.inn_mode == 0:
+                general_inn_mode(mode=1)
+        wait_image("P_MonkCave_B2F")
+        state.run_count += 1
+    except StopIteration:
+        logger.info("主循環被中斷，腳本終止")
+        raise
+
+
 
 def test():
     # (state) global state.run_count, state.paused, state.trap_char_all_scared, state.inn_mode
@@ -2488,7 +2532,7 @@ def test():
             while state.paused and not state.stop_event.is_set():
                 time.sleep(0.1)
         #在此輸入
-        
+        click_image(["P_chapter3", "P_chapter3_2"])
         
         state.run_count += 1
     except StopIteration:
