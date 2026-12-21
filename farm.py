@@ -65,6 +65,7 @@ game_restart = core.game_restart
 harken_check = core.harken_check
 bounty_reset = core.bounty_reset
 pause_with_message = core.pause_with_message
+map_skill = core.map_skill
 
 def Farm_7000g():
     """皇女7000g刷錢"""
@@ -2495,7 +2496,6 @@ def Farm_MonkCave():
         goToDungeon_check()
         wait_image("P_exit")
         find_chest_auto()
-        #goToMark(["P_back", "P_buff"])
         exitMap(["P_back", "P_buff"])
         click_image("P_back")
         #harken_check("P_MonkCave_B2F")
@@ -2518,7 +2518,226 @@ def Farm_MonkCave():
     except StopIteration:
         logger.info("主循環被中斷，腳本終止")
         raise
-
+def Farm_MonkCave2():
+    """刷不歸赤岩宮生還者輕鎧周回"""
+    # (state) global state.run_count, state.paused, state.trap_char_all_scared, state.inn_mode
+    try:
+        if state.stop_event.is_set():
+            logger.info("收到停止指令，終止不歸赤岩宮生還者輕鎧周回")
+            raise StopIteration
+        if state.paused:
+            logger.info("腳本已暫停，等待繼續")
+            while state.paused and not state.stop_event.is_set():
+                time.sleep(0.1)
+        if not find_image("P_house"):
+            exitLog("起點不正確, 請移到看到任一章城鎮") 
+        if state.inn_mode == 2:
+            exitLog("此腳本不能使用「地城露營」休息模式")
+        click_image("P_house")
+        click_image("P_wheel")
+        wait_image("P_wheel_special_request")
+        time.sleep(2)
+        click_image("P_wheel_special_request")
+        click_image("P_wheel_special_request_MonkCave")
+        click_image("P_wheel_jump")
+        click_image("P_wheel_special_request_confirm")
+        click_image("P_guild")
+        click_image("P_guild_request")
+        click_image("P_guild_request_special")
+        for i in range(3):
+            R_request_monkcave = find_region("P_guild_request_monkcave", similarity=0.8)
+            if R_request_monkcave:
+                break
+            else:
+                swipe(450, 1200, 450, 400, 500)
+                time.sleep(1)
+        click_image("P_guild_request_take", region=R_request_monkcave)
+        click_image("P_monkcave_dialog1")
+        click_image("P_monkcave_option1B")
+        click_image("P_guild_leave")
+        map_click()
+        time.sleep(2)
+        swipe(600, 800, 400, 800, 500)
+        time.sleep(2)
+        click_image("P_MonkCave")
+        click_image("P_monkcave_dialog2")
+        if state.run_count > 0:
+            store_equip("P_equip_survivors_cloth")
+        click_image("P_MonkCave_entry")
+        goToDungeon_check()
+        click_image("P_monkcave_dialog3")
+        wait_image("P_exit")
+        if state.run_count == 0:
+            reteam_pre()
+        else:
+            reteam()
+        time.sleep(1)
+        goMap("P_monkcave_checkpoint1", "P_monkcave_dialog4", swipe_action=(250,800,550,1000,500))
+        click_image("P_monkcave_dialog4")
+        wait_image("P_exit")
+        goToMark("P_monkcave_sculpture")
+        click_image("P_monkcave_sculpture")
+        click_image("P_monkcave_dialog5")
+        click_image("P_monkcave_option2C")
+        wait_image("P_exit")
+        goToMark("P_monkcave_dialog6")
+        click_image("P_monkcave_dialog6")
+        click_image("P_monkcave_dialog7")
+        wait_image("P_exit")
+        goToMark("P_monkcave_dialog8")
+        click_image("P_monkcave_dialog8")
+        battle_skill(enemy_list=[(450,800,"蜥蝪人")], mode=1)
+        if wait_image(["P_exit", "P_chest_open"]) == "P_chest_open":
+            open_chest()
+        goToMark("P_monkcave_dialog9")
+        click_image("P_monkcave_dialog9")
+        battle_skill(enemy_list=[(450,800,"魔像")], mode=1)
+        if wait_image(["P_exit", "P_chest_open"]) == "P_chest_open":
+            open_chest()
+        goToMark("P_monkcave_dialog10", marker=3)
+        click_image("P_monkcave_dialog10")
+        wait_image("P_exit")
+        swipe(450, 800, 450, 100, 2000)
+        wait_image("P_battle_bar")
+        battle_skill(mode=1)
+        if wait_image(["P_exit", "P_chest_open"]) == "P_chest_open":
+            open_chest()
+        wait_image("P_exit")
+        swipe(450, 800, 450, 100, 2000)
+        click_image("P_monkcave_dialog11")
+        click_image("P_monkcave_dialog12")
+        click_image("P_monkcave_dialog13")
+        wait_image("P_exit")
+        goToMark("P_monkcave_dialog14")
+        click_image("P_monkcave_dialog14")
+        click_image("P_monkcave_dialog15")
+        time.sleep(5)
+        battle_skill(enemy_list=[(450,800,"牛頭人")], mode=2, exit_image="P_monkcave_dialog16")
+        click_image("P_monkcave_dialog16")
+        click_image("P_monkcave_dialog17")
+        wait_image("P_exit")
+        click_image("P_monkcave_item")
+        click_image("P_monkcave_dialog18")
+        click_image("P_monkcave_dialog19")
+        click_image("P_monkcave_option3C")
+        inn_check()
+        wait_image("P_house")
+        click_image("P_guild")
+        click_image("P_guild_request")
+        click_image("P_guild_request_special")
+        click_image("P_guild_request_completed")
+        click_image("P_monkcave_dialog20")
+        click_image("P_monkcave_dialog21")
+        click_image("P_monkcave_dialog22")
+        click_image("P_guild_leave")
+        wait_image("P_house")
+        general_inn_mode(mode=2)
+        wait_image("P_house")
+        state.run_count += 1
+    except StopIteration:
+        logger.info("主循環被中斷，腳本終止")
+        raise
+def Farm_MonkCave3():
+    """刷不歸赤岩宮任務怪周回"""
+    # (state) global state.run_count, state.paused, state.trap_char_all_scared, state.inn_mode
+    try:
+        if state.stop_event.is_set():
+            logger.info("收到停止指令，終止不歸赤岩宮生還者輕鎧周回")
+            raise StopIteration
+        if state.paused:
+            logger.info("腳本已暫停，等待繼續")
+            while state.paused and not state.stop_event.is_set():
+                time.sleep(0.1)
+        if not find_image("P_house"):
+            exitLog("起點不正確, 請移到看到任一章城鎮") 
+        if state.inn_mode == 2:
+            exitLog("此腳本不能使用「地城露營」休息模式")
+        click_image("P_house")
+        click_image("P_wheel")
+        wait_image("P_wheel_special_request")
+        time.sleep(2)
+        click_image("P_wheel_special_request")
+        click_image("P_wheel_special_request_MonkCave")
+        click_image("P_wheel_jump")
+        click_image("P_wheel_special_request_confirm")
+        click_image("P_guild")
+        click_image("P_guild_request")
+        click_image("P_guild_request_special")
+        for i in range(3):
+            R_request_monkcave = find_region("P_guild_request_monkcave", similarity=0.8)
+            if R_request_monkcave:
+                break
+            else:
+                swipe(450, 1200, 450, 400, 500)
+                time.sleep(1)
+        click_image("P_guild_request_take", region=R_request_monkcave)
+        click_image("P_monkcave_dialog1")
+        click_image("P_monkcave_option1B")
+        click_image("P_guild_leave")
+        map_click()
+        time.sleep(2)
+        swipe(600, 800, 400, 800, 500)
+        time.sleep(2)
+        click_image("P_MonkCave")
+        click_image("P_monkcave_dialog2")
+        click_image("P_MonkCave_entry")
+        goToDungeon_check()
+        click_image("P_monkcave_dialog3")
+        wait_image("P_exit")
+        time.sleep(1)
+        goMap("P_monkcave_checkpoint1", "P_monkcave_dialog4", swipe_action=(250,800,550,1000,500))
+        click_image("P_monkcave_dialog4")
+        wait_image("P_exit")
+        goToMark("P_monkcave_sculpture")
+        click_image("P_monkcave_sculpture")
+        click_image("P_monkcave_dialog5")
+        click_image("P_monkcave_option2C")
+        wait_image("P_exit")
+        goToMark("P_monkcave_dialog6")
+        click_image("P_monkcave_dialog6")
+        click_image("P_monkcave_dialog7")
+        wait_image("P_exit")
+        goToMark("P_monkcave_dialog8")
+        click_image("P_monkcave_dialog8")
+        battle_skill(enemy_list=[(450,800,"蜥蝪人")], mode=1)
+        if wait_image(["P_exit", "P_chest_open"]) == "P_chest_open":
+            open_chest()
+        goToMark("P_monkcave_dialog9")
+        click_image("P_monkcave_dialog9")
+        battle_skill(enemy_list=[(450,800,"魔像")], mode=1)
+        if wait_image(["P_exit", "P_chest_open"]) == "P_chest_open":
+            open_chest()
+        goToMark("P_monkcave_dialog10", marker=3)
+        click_image("P_monkcave_dialog10")
+        wait_image("P_exit")
+        swipe(450, 800, 450, 100, 2000)
+        wait_image("P_battle_bar")
+        battle_skill(mode=2)
+        if wait_image(["P_exit", "P_chest_open"]) == "P_chest_open":
+            open_chest()
+        wait_image("P_exit")
+        swipe(450, 800, 450, 100, 2000)
+        click_image("P_monkcave_dialog11")
+        click_image("P_monkcave_dialog12")
+        click_image("P_monkcave_dialog13")
+        wait_image("P_exit")
+        goToMark(["P_monkcave_harken_B3F"])
+        click_image("P_monkcave_harken_B3F")
+        core.harken_restore_click()
+        click_image("P_back")
+        wait_image("P_MonkCave_B2F")
+        click_image("P_worldMap")
+        time.sleep(2)
+        swipe(400, 800, 600, 800, 500)
+        click_image(["P_chapter1", "P_chapter1_2"])
+        inn_check()
+        if (state.run_count+1)%state.heal_period == 0:
+            general_inn_mode(mode=2)
+        wait_image("P_house")
+        state.run_count += 1
+    except StopIteration:
+        logger.info("主循環被中斷，腳本終止")
+        raise
 
 
 def test():
@@ -2532,7 +2751,10 @@ def test():
             while state.paused and not state.stop_event.is_set():
                 time.sleep(0.1)
         #在此輸入
-        click_image(["P_chapter3", "P_chapter3_2"])
+        click_image("P_worldMap")
+        time.sleep(2)
+        swipe(400, 800, 600, 800, 500)
+        click_image(["P_chapter1", "P_chapter1_2"])
         
         state.run_count += 1
     except StopIteration:

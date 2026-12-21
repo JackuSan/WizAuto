@@ -93,10 +93,18 @@ script_remainder = {
                          "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
                          "異常狀態": "無", 
                          "提示": ["1. 請在B2F哈肯下方一格增加地圖標記"]},
-            "不歸赤岩宮周回雜物": {"起點": "不歸赤岩宮看到B2F的位置", 
+            "不歸赤岩宮B2F周回雜物": {"起點": "不歸赤岩宮看到B2F的位置", 
                         "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
-                        "異常狀態": "無", 
-                        "提示": ["1. 請在B2F哈肯增加地圖標記"]},
+                        "異常狀態": "無",},
+            "不歸赤岩宮任務怪周回雜物": {"起點": "第一章城鎮", 
+                                    "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
+                                    "異常狀態": "無",
+                                    "提示": ["1. 請在指定位置增加地圖標記", "2. 隊伍中需要包括任一武僧", "3.任務怪蜥蝪人、魔像、吸血鬼必須使用技能戰鬥"]},
+            "不歸赤岩宮生還者輕鎧周回": {"起點": "第一章城鎮", 
+                                    "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
+                                    "異常狀態": "無",
+                                    "提示": ["1. 請在指定位置增加地圖標記", "2. 牛頭人BOSS啟用技能戰鬥順序", "3. 隊伍中需要包括哈德蒙", 
+                                           "4.任務怪蜥蝪人、魔像、吸血鬼必須使用技能戰鬥"]},
             "治癒師洞B3F周回雜物": {"起點": "大地圖治癒師洞", 
                          "旅館" : ["不休息", "野外補給", "標準房", "豪華房"],
                          "異常狀態": "石化",
@@ -219,7 +227,8 @@ script_remainder = {
 L_Minimap = (760, 150)
 L_trap_exit = (127, 1120)
 L_trap_remove = (450, 1000)
-L_heal_char = (730, 1330)
+L_skill_char = (730, 1500) #第6位角色
+L_heal_char = (730, 1330) #第3位角色
 L_heal_button = (820, 830)
 L_inn_levelup = (239, 1483)
 L_reteam = (771, 1181)
@@ -291,9 +300,13 @@ image_files = {
     "P_charInfo_autoequip": "P_charInfo_autoequip.png",
     "P_back_to_warehouse": "P_back_to_warehouse.png",
     "P_charInfo_itemlist": "P_charInfo_itemlist.png",
+    "P_charInfo_skill": "P_charInfo_skill.png",
+    "P_charInfo_skill_confirm": "P_charInfo_skill_confirm.png",
+    "P_charInfo_skill_gotrap": "P_charInfo_skill_gotrap.png",
     #裝備類
     "P_blacksmith_confirm_glow": "P_blacksmith_confirm_glow.png",
     "P_equip_erumon_cloth": "P_equip_erumon_cloth.png",
+    "P_equip_survivors_cloth": "P_equip_survivors_cloth.png",
     #城鎮類
     "P_house": "P_house.png",
     "P_wheel": "P_wheel.png",
@@ -321,6 +334,7 @@ image_files = {
     "P_guild_request_take": "P_guild_request_take.png",
     "P_guild_request_special": "P_guild_request_special.png",
     "P_guild_request_ninjacave": "P_guild_request_ninjacave.png",
+    "P_guild_request_monkcave": "P_guild_request_monkcave.png",
     "P_guild_request_completed": "P_guild_request_completed.png",
     "P_guild_dialog_welcomeback": "P_guild_dialog_welcomeback.png",
     "P_guild_leave": "P_guild_leave.png",
@@ -351,7 +365,8 @@ image_files = {
     #詛咒之輪類
     "P_wheel_special_request": "P_wheel_special_request.png",
     "P_wheel_special_request_NinjaCave": "P_wheel_special_request_NinjaCave.png",
-    "P_wheel_special_request_confirm": "P_wheel_special_request_confirm.png",
+    "P_wheel_special_request_MonkCave": "P_wheel_special_request_MonkCave.png",
+    "P_wheel_special_request_confirm": "P_wheel_special_request_confirm.png",  
     "P_wheel_basement": "P_wheel_basement.png",
     "P_wheel_saveduke": "P_wheel_saveduke.png",
     "P_wheel_jump": "P_wheel_jump.png",
@@ -404,6 +419,7 @@ image_files = {
     "P_onsen_dialog1": "P_onsen_dialog1.png",
     #大地圖類
     "P_chapter1": "P_chapter1.png",
+    "P_chapter1_2": "P_chapter1_2.png",
     "P_chapter2": "P_chapter2.png",
     "P_chapter3": "P_chapter3.png",
     "P_chapter3_2": "P_chapter3_2.png",
@@ -729,6 +745,40 @@ image_files = {
     "P_ninjacave_minimap19": "P_ninjacave_minimap19.png",
     "P_ninjacave_minimap19B": "P_ninjacave_minimap19B.png",
     "P_ninjacave_minimap20": "P_ninjacave_minimap20.png",
+    #不歸赤岩宮
+    "P_MonkCave": "P_MonkCave.png",
+    "P_MonkCave_entry": "P_MonkCave_entry.png",
+    "P_MonkCave_B2F": "P_MonkCave_B2F.png",
+    "P_monkcave_harken_B3F": "P_monkcave_harken_B3F.png",
+    "P_monkcave_sculpture": "P_monkcave_sculpture.png",
+    "P_monkcave_option1B": "P_monkcave_option1B.png",
+    "P_monkcave_option2C": "P_monkcave_option2C.png",
+    "P_monkcave_option3C": "P_monkcave_option3C.png",
+    "P_monkcave_minimap1": "P_monkcave_minimap1.png",
+    "P_monkcave_dialog1": "P_monkcave_dialog1.png",
+    "P_monkcave_dialog2": "P_monkcave_dialog2.png",
+    "P_monkcave_dialog3": "P_monkcave_dialog3.png",
+    "P_monkcave_dialog4": "P_monkcave_dialog4.png",
+    "P_monkcave_dialog5": "P_monkcave_dialog5.png",
+    "P_monkcave_dialog6": "P_monkcave_dialog6.png",
+    "P_monkcave_dialog7": "P_monkcave_dialog7.png",
+    "P_monkcave_dialog8": "P_monkcave_dialog8.png",
+    "P_monkcave_dialog9": "P_monkcave_dialog9.png",
+    "P_monkcave_dialog10": "P_monkcave_dialog10.png",
+    "P_monkcave_dialog11": "P_monkcave_dialog11.png",
+    "P_monkcave_dialog12": "P_monkcave_dialog12.png",
+    "P_monkcave_dialog13": "P_monkcave_dialog13.png",
+    "P_monkcave_dialog14": "P_monkcave_dialog14.png",
+    "P_monkcave_dialog15": "P_monkcave_dialog15.png",
+    "P_monkcave_dialog16": "P_monkcave_dialog16.png",
+    "P_monkcave_dialog17": "P_monkcave_dialog17.png",
+    "P_monkcave_dialog18": "P_monkcave_dialog18.png",
+    "P_monkcave_dialog19": "P_monkcave_dialog19.png",
+    "P_monkcave_dialog20": "P_monkcave_dialog20.png",
+    "P_monkcave_dialog21": "P_monkcave_dialog21.png",
+    "P_monkcave_dialog22": "P_monkcave_dialog22.png",
+    "P_monkcave_checkpoint1": "P_monkcave_checkpoint1.png",
+    "P_monkcave_item": "P_monkcave_item.png",
     #第二章擊敗敵方勢力
     "P_expCH2_checkpoint1": "P_expCH2_checkpoint1.png",
     "P_expCH2_dialog1": "P_expCH2_dialog1.png",
@@ -773,9 +823,6 @@ image_files = {
     #治癒師洞
     "P_HealerCave": "P_HealerCave.png",
     "P_HealerCave_B3F": "P_HealerCave_B3F.png",
-    #不歸赤岩宮
-    "P_MonkCave": "P_MonkCave.png",
-    "P_MonkCave_B2F": "P_MonkCave_B2F.png",
     #沙華魚人洞窟
     "P_FireDragon": "P_FireDragon.png",
     "P_FireDragon_B2F": "P_FireDragon_B2F.png",

@@ -1551,7 +1551,7 @@ def reteam():   #隊伍企位檢查
             logger.warning(f"{box} 未找到任何角色圖像")
     logger.info("角色重新排列完成")
     tap(constants.L_reteam[0], constants.L_reteam[1], "隊伍整理")
-def battle_skill(enemy_list=None, mode=1): #技能戰鬥
+def battle_skill(enemy_list=None, mode=1, exit_image="P_exit"): #技能戰鬥
     """
     mode=1 : 原本行為，固定使用右下 4 號技能
     mode=2 : 依照 state.skill_orders 使用 0-4 號技能（0=普攻）
@@ -1594,7 +1594,8 @@ def battle_skill(enemy_list=None, mode=1): #技能戰鬥
         3: (270, 1060),   # 左下
         4: (600, 1060),   # 右下（沿用原本座標）
     }
-    image_list = ["P_battle_bar", "P_chest_open", "P_exit", "P_fastbattle_inactive", "P_battle_enemylookingatu", "P_battle_detail", "P_battle_death_npc1"]
+    image_list = ["P_battle_bar", "P_chest_open", exit_image, "P_fastbattle_inactive", "P_battle_enemylookingatu", 
+                  "P_battle_detail", "P_battle_death_npc1"]
     if state.target_until:
         if isinstance(state.target_until, list):
                 for item in range(len(state.target_until)):
@@ -1676,8 +1677,8 @@ def battle_skill(enemy_list=None, mode=1): #技能戰鬥
         elif state.target_until:
             if match in state.target_until:
                 break
-        elif match == "P_exit":
-            if image_stability("P_exit", max_attempts=1):
+        elif match == exit_image:
+            if image_stability(exit_image, max_attempts=1):
                 break
         if not find_image(["P_fastbattle_inactive", "P_fastbattle_active", "P_battle_detail"]):
             if find_image("P_battle_death_main"):
@@ -2665,7 +2666,92 @@ def bounty_reset(ch=1):
     waitVanish("P_bounty_reset_button")
     wait_image("P_guild_bounty_back")
     pass
+def map_skill(skill):
+    """使用跑圖技能"""
+    images_list = state.handle_loop_list[:]
+    for i in range(3):
+        if find_image("P_exit"):
+            tap(constants.L_skill_char[0], constants.L_skill_char[1], "右下角色")
+            click_image("P_charInfo_skill", timeout=3)
+            click_image(skill, timeout=3)
+            click_image("P_charInfo_skill_confirm", timeout=3)
+            return True
+        else:
+            match = wait_image(images_list)
+            if match is None:
+                continue
+            elif match == "P_exit":
+                break
+            else:
+                common_reaction(match, None)  # state.stage=None，因為此處不依賴 state.
+    return False
+def harken_restore_click(center=(450, 800), search_region=(250, 550, 400, 500), 
+                         target_radius=(80, 140), click_interval=0.15, timeout=30):
+    logger.info("開始偵測哈肯恢復藍圈")
+    logger.info(f"目標半徑範圍: {target_radius}，點擊中心: {center}，超時: {timeout}秒")
+    
+    sx, sy, sw, sh = search_region
+    start = time.time()
+    check_count = 0
 
+    while time.time() - start < timeout and not state.stop_event.is_set():
+        if state.paused:
+            while state.paused and not state.stop_event.is_set():
+                time.sleep(0.1)
+            if state.stop_event.is_set():
+                return False
+
+        img = take_screenshot()
+        if img is None:
+            time.sleep(0.2)
+            continue
+
+        roi = img[sy:sy+sh, sx:sx+sw]
+        if roi.size == 0:
+            time.sleep(0.1)
+            continue
+
+        hsv = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
+
+        # 放鬆藍色範圍（先試呢組）
+        lower = np.array([70, 15, 50]) 
+        upper = np.array([180, 255, 255])
+        mask = cv2.inRange(hsv, lower, upper)
+        blue_pixels = cv2.countNonZero(mask)
+
+        check_count += 1
+        if check_count % 5 == 0:
+            logger.info(f"檢查第 {check_count} 次，藍色像素數: {blue_pixels}")
+
+        if blue_pixels < 20:  # 太少就當冇
+            if check_count % 10 == 0:
+                logger.info("藍色像素太少，繼續等待...")
+            time.sleep(click_interval)
+            continue
+
+        contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        if not contours:
+            time.sleep(click_interval)
+            continue
+
+        largest = max(contours, key=cv2.contourArea)
+        (cx, cy), radius = cv2.minEnclosingCircle(largest)
+        radius = int(radius)
+
+        if check_count % 3 == 0:
+            logger.info(f"當前藍圈半徑: {radius}（目標 {target_radius[0]}~{target_radius[1]}）")
+
+        if target_radius[0] <= radius <= target_radius[1]:
+            logger.info(f"藍圈進入內圈範圍（半徑 {radius}），執行點擊")
+            tap(center[0], center[1], "恢復哈肯")
+            logger.info("已點擊恢復哈肯")
+            time.sleep(0.5)
+            return True
+
+        time.sleep(click_interval)
+
+    logger.info(f"哈肯恢復偵測超時（已檢查 {check_count} 次）")
+    return False
 
 # 其他函數
 def press_key(key, duration=450):   #地城上下左右滑動

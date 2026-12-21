@@ -112,7 +112,9 @@ class AutomationGUI:
                                                     "百花之庭周回雜物",
                                                     "白堊狼穴周回雜物",
                                                     "鬼啼島周回雜物",
-                                                    "不歸赤岩宮周回雜物",
+                                                    "不歸赤岩宮B2F周回雜物",
+                                                    "不歸赤岩宮生還者輕鎧周回",
+                                                    "不歸赤岩宮任務怪周回雜物",
                                                     "治癒師洞B3F周回雜物",
                                                     #"陽炎洞窟長征金箱", 
                                                     "陽炎洞窟B1F簡易周回雜物",
@@ -676,8 +678,12 @@ class AutomationGUI:
                     farm.Farm_WhiteWolf()
                 elif self.script_choice.get() == "鬼啼島周回雜物":
                     farm.Farm_GhostIsland()
-                elif self.script_choice.get() == "不歸赤岩宮周回雜物":
+                elif self.script_choice.get() == "不歸赤岩宮B2F周回雜物":
                     farm.Farm_MonkCave()
+                elif self.script_choice.get() == "不歸赤岩宮生還者輕鎧周回":
+                    farm.Farm_MonkCave2()
+                elif self.script_choice.get() == "不歸赤岩宮任務怪周回雜物":
+                    farm.Farm_MonkCave3()
                 elif self.script_choice.get() == "治癒師洞B3F周回雜物":
                     farm.Farm_HealerCave()
                 elif self.script_choice.get() == "陽炎洞窟長征金箱":
