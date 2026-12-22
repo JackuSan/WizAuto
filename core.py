@@ -2686,7 +2686,7 @@ def map_skill(skill):
                 common_reaction(match, None)  # state.stage=None，因為此處不依賴 state.
     return False
 def harken_restore_click(center=(450, 800), search_region=(250, 550, 400, 500), 
-                         target_radius=(80, 140), click_interval=0.15, timeout=30):
+                         target_radius=(80, 140), click_interval=0.05, timeout=120):
     logger.info("開始偵測哈肯恢復藍圈")
     logger.info(f"目標半徑範圍: {target_radius}，點擊中心: {center}，超時: {timeout}秒")
     
@@ -2725,7 +2725,10 @@ def harken_restore_click(center=(450, 800), search_region=(250, 550, 400, 500),
 
         if blue_pixels < 20:  # 太少就當冇
             if check_count % 10 == 0:
-                logger.info("藍色像素太少，繼續等待...")
+                if find_image("P_back"):
+                    return True
+                else:
+                    logger.info("藍色像素太少，繼續等待...")
             time.sleep(click_interval)
             continue
 
@@ -2744,9 +2747,11 @@ def harken_restore_click(center=(450, 800), search_region=(250, 550, 400, 500),
         if target_radius[0] <= radius <= target_radius[1]:
             logger.info(f"藍圈進入內圈範圍（半徑 {radius}），執行點擊")
             tap(center[0], center[1], "恢復哈肯")
-            logger.info("已點擊恢復哈肯")
-            time.sleep(0.5)
-            return True
+            logger.info("檢查是否出現哈肯選單")
+            if wait_image("P_back", timeout=5):
+                logger.info("已點擊恢復哈肯")
+                time.sleep(0.5)
+                return True
 
         time.sleep(click_interval)
 
