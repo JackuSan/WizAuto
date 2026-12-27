@@ -2748,7 +2748,7 @@ def harken_restore_click(center=(450, 800), search_region=(250, 550, 400, 500),
             logger.info(f"藍圈進入內圈範圍（半徑 {radius}），執行點擊")
             tap(center[0], center[1], "恢復哈肯")
             logger.info("檢查是否出現哈肯選單")
-            if wait_image("P_back", timeout=5):
+            if wait_image("P_back", timeout=10):
                 logger.info("已點擊恢復哈肯")
                 time.sleep(0.5)
                 return True
@@ -2757,6 +2757,69 @@ def harken_restore_click(center=(450, 800), search_region=(250, 550, 400, 500),
 
     logger.info(f"哈肯恢復偵測超時（已檢查 {check_count} 次）")
     return False
+def MonkCave_pre():
+    click_image("P_house")
+    click_image("P_wheel")
+    wait_image("P_wheel_special_request")
+    time.sleep(2)
+    click_image("P_wheel_special_request")
+    click_image("P_wheel_special_request_MonkCave")
+    click_image("P_wheel_jump")
+    click_image("P_wheel_special_request_confirm")
+    time.sleep(3)
+    inn_check()
+    click_image("P_guild")
+    click_image("P_guild_request")
+    click_image("P_guild_request_special")
+    for i in range(3):
+        R_request_monkcave = find_region("P_guild_request_monkcave", similarity=0.8)
+        if R_request_monkcave:
+            break
+        else:
+            swipe(450, 1200, 450, 400, 500)
+            time.sleep(1)
+    click_image("P_guild_request_take", region=R_request_monkcave)
+    click_image("P_monkcave_dialog1")
+    click_image("P_monkcave_option1B")
+    click_image("P_guild_leave")
+    map_click()
+    time.sleep(2)
+    swipe(600, 800, 400, 800, 500)
+    time.sleep(2)
+    click_image("P_MonkCave")
+    click_image("P_monkcave_dialog2")
+    click_image("P_MonkCave_entry")
+    goToDungeon_check()
+    click_image("P_monkcave_dialog3")
+    wait_image("P_exit")
+    time.sleep(1)
+    goMap("P_monkcave_checkpoint1", "P_monkcave_dialog4", swipe_action=(250,800,550,1000,500))
+    click_image("P_monkcave_dialog4")
+    wait_image("P_exit")
+    goMap("P_monkcave_checkpoint2", "P_monkcave_sculpture", swipe_action=(600,800,400,800,500))
+    click_image("P_monkcave_sculpture")
+    click_image("P_monkcave_dialog5")
+    click_image("P_monkcave_option2C")
+    wait_image("P_exit")
+    goToMark("P_monkcave_dialog6")
+    click_image("P_monkcave_dialog6")
+    click_image("P_monkcave_dialog7")
+    wait_image("P_exit")
+    click_image("P_automark")
+    click_image("P_monkcave_dialog8")
+    battle_skill(enemy_list=[(450,800,"蜥蝪人")], mode=1)
+    if wait_image(["P_exit", "P_chest_open"]) == "P_chest_open":
+        open_chest()
+    click_image("P_automark")
+    click_image("P_monkcave_dialog9")
+    battle_skill(enemy_list=[(450,800,"魔像")], mode=1)
+    if wait_image(["P_exit", "P_chest_open"]) == "P_chest_open":
+        open_chest()
+    goMap("P_monkcave_checkpoint3", "P_monkcave_dialog10")
+    click_image("P_monkcave_dialog10")
+    wait_image("P_exit")
+    swipe(450, 800, 450, 100, 2000)
+    return True
 
 # 其他函數
 def press_key(key, duration=450):   #地城上下左右滑動

@@ -3,7 +3,7 @@
 import os
 
 GAME_PACKAGE = "jp.co.drecom.wizardry.daphne"
-VERSION = "4.5.10"
+VERSION = "4.5.11"
 ADB_HOST = "127.0.0.1"
 DEFAULT_IMAGE_DIR = "./images/"
 
@@ -779,6 +779,8 @@ image_files = {
     "P_monkcave_dialog21": "P_monkcave_dialog21.png",
     "P_monkcave_dialog22": "P_monkcave_dialog22.png",
     "P_monkcave_checkpoint1": "P_monkcave_checkpoint1.png",
+    "P_monkcave_checkpoint2": "P_monkcave_checkpoint2.png",
+    "P_monkcave_checkpoint3": "P_monkcave_checkpoint3.png",
     "P_monkcave_item": "P_monkcave_item.png",
     #第二章擊敗敵方勢力
     "P_expCH2_checkpoint1": "P_expCH2_checkpoint1.png",
